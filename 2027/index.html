@@ -582,6 +582,21 @@
     font-weight: 700;
   }
 
+  .ccgrid2027-info .ccgrid2027-date-original {
+    color: var(--ccgrid-muted);
+  }
+
+  .ccgrid2027-info .ccgrid2027-date-stack {
+    display: inline-block;
+    vertical-align: top;
+  }
+
+  .ccgrid2027-info .ccgrid2027-date-updated {
+    display: block;
+    color: #c62828;
+    font-weight: 700;
+  }
+
   .ccgrid2027-document {
     max-width: calc(100% - 186px);
     margin: 0 0 0 186px;
@@ -929,6 +944,12 @@
         <a href="https://www.sighpc.org/" target="_blank" rel="noopener">
           <img src="../assets/ACM_SIGHPC_logo.png" alt="ACM Special Interest Group on High Performance Computing">
         </a>
+        <div class="ccgrid2027-sponsors" aria-label="Platinum Sponsor">
+          <p class="ccgrid2027-sponsor-label">Platinum Sponsor</p>
+          <a class="ccgrid2027-sponsor-logo-link" href="https://www.ti.com/" target="_blank" rel="noopener" aria-label="Texas Instruments — Platinum Sponsor">
+            <img class="ccgrid2027-sponsor-logo" src="assets/texas-instrument.png" alt="Texas Instruments">
+          </a>
+        </div>
         <div class="ccgrid2027-sponsors" aria-label="Gold Sponsor">
           <p class="ccgrid2027-sponsor-label">Gold Sponsor</p>
           <a class="ccgrid2027-sponsor-logo-link" href="https://www.unt.edu/" target="_blank" rel="noopener" aria-label="University of North Texas — Gold Sponsor">
@@ -944,8 +965,8 @@
       <section class="ccgrid2027-info" aria-labelledby="ccgrid2027-important-dates-title">
         <h2 id="ccgrid2027-important-dates-title">Important Dates</h2>
         <ul>
-          <li><strong>Abstract Deadline:</strong> November 24, 2026 (AoE)</li>
-          <li><strong>Paper Submission:</strong> December 1, 2026 (AoE)</li>
+          <li><strong>Abstract Deadline:</strong> <span class="ccgrid2027-date-stack"><del class="ccgrid2027-date-original">November 24, 2026 (AoE)</del><span class="ccgrid2027-date-updated">December 1, 2026 (AoE)</span></span></li>
+          <li><strong>Paper Submission:</strong> <span class="ccgrid2027-date-stack"><del class="ccgrid2027-date-original">December 1, 2026 (AoE)</del><span class="ccgrid2027-date-updated">December 8, 2026 (AoE)</span></span></li>
           <li><strong>Notification:</strong> February 1, 2027</li>
           <li><strong>Camera Ready:</strong> March 16, 2027</li>
           <li><strong>Conference:</strong> May 24–27, 2027</li>
@@ -956,6 +977,8 @@
     <article id="announcements" class="ccgrid2027-document">
       <h1>Announcements</h1>
       <ul>
+        <li><strong>11/23/2026</strong> <a href="call-for-papers.html">Abstract and Paper submission deadline</a> extended to <strong>Dec. 1</strong> and <strong>Dec. 8 (AoE)</strong>, respectively.</li>
+        <li><strong>11/20/2026</strong> The list of accepted <a href="workshops-and-tutorials.html">workshops and tutorials</a> has been published.</li>
         <li><strong>11/02/2026</strong> The <a href="https://hpcclab.org/?page_id=1953">Program Committee track chairs</a> have been announced.</li>
         <li><strong>09/21/2026</strong> The <a href="call-for-workshop-proposals.html">Call for Workshop Proposals</a> deadline has been extended to <strong>October 5, 2026 (AoE)</strong>.</li>
         <li><strong>09/21/2026</strong> The <a href="call-for-tutorials.html">Call for Tutorial Proposals</a> deadline has been extended to <strong>October 5, 2026 (AoE)</strong>.</li>

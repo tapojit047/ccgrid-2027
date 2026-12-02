@@ -494,28 +494,63 @@
     color: var(--ccgrid-text);
   }
 
-  .ccgrid2027-pc-intro {
-    border-top: 5px solid var(--ccgrid-green);
-  }
-
-  .ccgrid2027-pc-grid {
+  .ccgrid2027-pc-tracks {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    gap: 16px;
   }
 
-  .ccgrid2027-pc-grid .ccgrid2027-pc-track-card {
-    margin-bottom: 0;
+  .ccgrid2027-workshops-card.ccgrid2027-pc-track-card {
+    margin: 0;
+    padding: 0;
     border-top: 5px solid var(--ccgrid-green);
   }
 
-  .ccgrid2027-pc-grid .ccgrid2027-pc-track-card:last-child {
-    grid-column: 1 / -1;
+  .ccgrid2027-pc-track-card > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px clamp(21px, 4vw, 36px);
+    border-radius: inherit;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .ccgrid2027-pc-track-card > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ccgrid2027-pc-track-card > summary:hover {
+    background: var(--ccgrid-green-soft);
+  }
+
+  .ccgrid2027-pc-track-card > summary:focus-visible {
+    outline: 2px solid var(--ccgrid-green-dark);
+    outline-offset: -4px;
+  }
+
+  .ccgrid2027-pc-track-card > summary::after {
+    content: "";
+    flex: 0 0 10px;
+    height: 10px;
+    margin: 0 3px;
+    border-right: 2px solid var(--ccgrid-green);
+    border-bottom: 2px solid var(--ccgrid-green);
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .ccgrid2027-pc-track-card[open] > summary::after {
+    transform: translateY(2px) rotate(-135deg);
+  }
+
+  .ccgrid2027-pc-track-card > summary h2 {
+    margin: 0;
+    font-size: clamp(1.15rem, 2.5vw, 1.55rem);
   }
 
   .ccgrid2027-pc-track-number {
-    display: inline-block;
-    margin-bottom: 10px;
+    display: block;
+    margin-bottom: 8px;
     color: var(--ccgrid-green);
     font-size: 0.82rem;
     line-height: 1;
@@ -524,18 +559,38 @@
     text-transform: uppercase;
   }
 
-  .ccgrid2027-pc-track-card h3 {
-    margin: 24px 0 10px;
+  .ccgrid2027-pc-track-content {
+    margin: 0 clamp(21px, 4vw, 36px);
+    padding: 20px 0 24px;
+    border-top: 1px solid var(--ccgrid-border);
+  }
+
+  .ccgrid2027-pc-track-content h3 {
+    margin: 22px 0 10px;
     font-size: 1rem;
   }
 
-  .ccgrid2027-pc-chair-list {
-    padding: 0 !important;
+  .ccgrid2027-pc-track-content h3:first-child {
+    margin-top: 0;
+  }
+
+  .ccgrid2027-pc-track-content ul {
+    padding: 0;
     list-style: none;
   }
 
-  .ccgrid2027-pc-chair-list strong {
+  .ccgrid2027-pc-track-content strong {
     color: var(--ccgrid-text);
+  }
+
+  .ccgrid2027-pc-member-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 28px;
+  }
+
+  .ccgrid2027-pc-member-list li + li {
+    margin-top: 0;
   }
 
   @media (max-width: 780px) {
@@ -544,12 +599,8 @@
       gap: 0;
     }
 
-    .ccgrid2027-pc-grid {
+    .ccgrid2027-pc-member-list {
       grid-template-columns: 1fr;
-    }
-
-    .ccgrid2027-pc-grid .ccgrid2027-pc-track-card:last-child {
-      grid-column: auto;
     }
 
     .ccgrid2027-workshops-date-list li {
@@ -738,81 +789,337 @@
       <h1>Program Committee</h1>
     </header>
 
-    <!-- <section class="ccgrid2027-workshops-card ccgrid2027-pc-intro">
-      <h2>Track Chairs</h2>
-      <p>The CCGrid 2027 technical program is organized across seven tracks. The track chairs for each area are listed below.</p>
-    </section> -->
+    <div class="ccgrid2027-pc-tracks">
+      <details class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
+        <summary>
+          <h2><span class="ccgrid2027-pc-track-number">Track 1</span>Hardware Systems, Networking, Architectures, and Future Compute Platforms</h2>
+        </summary>
+        <div class="ccgrid2027-pc-track-content">
+          <h3>Chairs</h3>
+          <ul>
+            <li><strong>Radu Prodan</strong>, University of Innsbruck, Austria</li>
+            <li><strong>Haiying Shen</strong>, University of Virginia, United States</li>
+          </ul>
 
-    <div class="ccgrid2027-pc-grid">
-      <section class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
-        <span class="ccgrid2027-pc-track-number">Track 1</span>
-        <h2>Hardware Systems, Networking, Architectures, and Future Compute Platforms</h2>
-        <h3>Chairs</h3>
-        <ul class="ccgrid2027-pc-chair-list">
-          <li><strong>Radu Prodan</strong>, University of Innsbruck, Austria</li>
-          <li><strong>Haiying Shen</strong>, University of Virginia, United States</li>
-        </ul>
-      </section>
+          <h3>PC Members</h3>
+          <ul class="ccgrid2027-pc-member-list">
+            <li><strong>Ayesha Afzal</strong>, Erlangen National High Performance Computing Center — Germany</li>
+            <li><strong>Jorge G. Barbosa</strong>, University of Porto — Portugal</li>
+            <li><strong>Nick Brown</strong>, The University of Edinburgh — United Kingdom</li>
+            <li><strong>Antonio Celesti</strong>, University of Messina — Italy</li>
+            <li><strong>Farah Ferdaus</strong>, Lamar University — United States</li>
+            <li><strong>Philipp Gschwandtner</strong>, University of Innsbruck — Austria</li>
+            <li><strong>Xu Huanle</strong>, University of Macau — Macao</li>
+            <li><strong>Attila Kertesz</strong>, University of Szeged — Hungary</li>
+            <li><strong>Zhiling Lan</strong>, University of Illinois Chicago — United States</li>
+            <li><strong>Zhuozhao Li</strong>, Southern University of Science and Technology — China</li>
+            <li><strong>Shutian Luo</strong>, University of Macau — Macao</li>
+            <li><strong>Manolis Marazakis</strong>, Institute of Computer Science-FORTH — Greece</li>
+            <li><strong>Shinobu Miwa</strong>, The University of Electro-Communications — Japan</li>
+            <li><strong>Zahra Najafabadi Samani</strong>, University of Innsbruck — Austria</li>
+            <li><strong>Sashko Ristov</strong>, University of Innsbruck — Austria</li>
+            <li><strong>Nishant Saurabh</strong>, Utrecht University — Netherlands</li>
+            <li><strong>Tanmoy Sen</strong>, BUET — Bangladesh</li>
+            <li><strong>Ahmet Soylu</strong>, Kristiania University of Applied Sciences — Norway</li>
+            <li><strong>Suraiya Tairin</strong>, Bangladesh University of Engineering and Technology — Bangladesh</li>
+            <li><strong>Peter Thoman</strong>, University of Innsbruck — Austria</li>
+            <li><strong>Lishan Yang</strong>, George Mason University — United States</li>
+            <li><strong>Xiaodong Yu</strong>, Stevens Institute of Technology — United States</li>
+            <li><strong>Zhiming Zhao</strong>, University of Amsterdam — Netherlands</li>
+          </ul>
+        </div>
+      </details>
 
-      <section class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
-        <span class="ccgrid2027-pc-track-number">Track 2</span>
-        <h2>Software Systems, Applications, Storage, and Programming Models</h2>
-        <h3>Chairs</h3>
-        <ul class="ccgrid2027-pc-chair-list">
-          <li><strong>Vana Kalogeraki</strong>, Athens University of Economics and Business, Greece</li>
-          <li><strong>Bogdan Nicolae</strong>, Argonne National Laboratory, United States</li>
-        </ul>
-      </section>
+      <details class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
+        <summary>
+          <h2><span class="ccgrid2027-pc-track-number">Track 2</span>Software Systems, Applications, Storage, and Programming Models</h2>
+        </summary>
+        <div class="ccgrid2027-pc-track-content">
+          <h3>Chairs</h3>
+          <ul>
+            <li><strong>Vana Kalogeraki</strong>, Athens University of Economics and Business, Greece</li>
+            <li><strong>Bogdan Nicolae</strong>, Argonne National Laboratory, United States</li>
+          </ul>
 
-      <section class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
-        <span class="ccgrid2027-pc-track-number">Track 3</span>
-        <h2>Systems for AI/ML and Distributed Intelligence</h2>
-        <h3>Chairs</h3>
-        <ul class="ccgrid2027-pc-chair-list">
-          <li><strong>Ali R. Butt</strong>, Virginia Tech, United States</li>
-          <li><strong>Pooyan Jamshidi</strong>, University of South Carolina, United States</li>
-        </ul>
-      </section>
+          <h3>PC Members</h3>
+          <ul class="ccgrid2027-pc-member-list">
+            <li><strong>Christos D. Antonopoulos</strong>, University of Thessaly — Greece</li>
+            <li><strong>Luciano Baresi</strong>, Politecnico di Milano — Italy</li>
+            <li><strong>Siegfried Benkner</strong>, University of Vienna — Austria</li>
+            <li><strong>Patrick Bridges</strong>, University of New Mexico — United States</li>
+            <li><strong>Jaime Cenuda</strong>, Illinois Tech — United States</li>
+            <li><strong>Jieyang Chen</strong>, University of Oregon — United States</li>
+            <li><strong>Alexandru Costan</strong>, University Politehnica of Bucharest — Romania</li>
+            <li><strong>Camille Coti</strong>, École de Technologie Supérieure — Canada</li>
+            <li><strong>Tommaso Cucinotta</strong>, Scuola Superiore Sant&#x27;Anna — Italy</li>
+            <li><strong>Schahram Dustdar</strong>, Vienna University of Technology — Austria</li>
+            <li><strong>Luca Foschini</strong>, University of Bologna — Italy</li>
+            <li><strong>Sukhpal Singh Gill</strong>, Queen Mary University of London — United Kingdom</li>
+            <li><strong>Aniruddha Gokhale</strong>, Vanderbilt University — United States</li>
+            <li><strong>Vincenzo Gulisano</strong>, Chalmers University of Technology — Sweden</li>
+            <li><strong>Valérie Hayot-Sasson</strong>, École de technologie supérieure — Canada</li>
+            <li><strong>Emmanuel Jeannot</strong>, INRIA — France</li>
+            <li><strong>Ioannis Konstantinou</strong>, Athens University of Economics and Business — Greece</li>
+            <li><strong>Adrien Lèbre</strong>, Inria / Ecole des Mines — France</li>
+            <li><strong>Wes Lloyd</strong>, University of Washington — United States</li>
+            <li><strong>Francesc Lordan</strong>, Barcelona Supercomputing Center — Spain</li>
+            <li><strong>Xiaoyi Lu</strong>, University of Florida — United States</li>
+            <li><strong>Ricardo Macedo</strong>, INESC TEC &amp; U. Minho — Portugal</li>
+            <li><strong>Tanu Malik</strong>, University of Missouri-Columbia — United States</li>
+            <li><strong>Avinash Maurya</strong>, Argonne National Laboratory — United States</li>
+            <li><strong>Dejan Milojicic</strong>, Hewlett Packard Enterprise — United States</li>
+            <li><strong>Stefan Nastic</strong>, TU Wien — Austria</li>
+            <li><strong>Sarah Neuwirth</strong>, Johannes Gutenberg University Mainz — Germany</li>
+            <li><strong>Shrideep Pallickara</strong>, Colorado State University — United States</li>
+            <li><strong>Sungyong Park</strong>, Sogang University — South Korea</li>
+            <li><strong>Dana Petcu</strong>, West University of Timisoara — Romania</li>
+            <li><strong>Swaroop Pophale</strong>, Oak Ridge National Laboratory — United States</li>
+            <li><strong>Roberto Rodrigues-Filho</strong>, University of Brasilia — Brazil</li>
+            <li><strong>Maria Alejandra Rodriguez Sossa</strong>, The University of Melbourne — Australia</li>
+            <li><strong>Charalampos Rotsos</strong>, Lancaster University — United Kingdom</li>
+            <li><strong>Romain Rouvoy</strong>, Univ. Lille / Inria / IUF — France</li>
+            <li><strong>Jose Santos</strong>, Ghent University - imec - IDLab — Belgium</li>
+            <li><strong>Balázs Sonkoly</strong>, Budapest University of Technology and Economics — Hungary</li>
+            <li><strong>Domenico Talia</strong>, University of Calabria — Italy</li>
+            <li><strong>Osamu Tatebe</strong>, University of Tsukuba — Japan</li>
+            <li><strong>Dimitrios Tomaras</strong>, University of Nicosia UNIC Athens — Cyprus</li>
+            <li><strong>Paul Townend</strong>, Emory University — United States</li>
+            <li><strong>Orcun Yildiz</strong>, Argonne National Laboratory — United States</li>
+          </ul>
+        </div>
+      </details>
 
-      <section class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
-        <span class="ccgrid2027-pc-track-number">Track 4</span>
-        <h2>Systems for LLM Applications and Agentic AI</h2>
-        <h3>Chairs</h3>
-        <ul class="ccgrid2027-pc-chair-list">
-          <li><strong>Yunhe Feng</strong>, University of North Texas, United States</li>
-          <li><strong>Yogesh Simmhan</strong>, Indian Institute of Science, India</li>
-        </ul>
-      </section>
+      <details class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
+        <summary>
+          <h2><span class="ccgrid2027-pc-track-number">Track 3</span>Systems for AI/ML and Distributed Intelligence</h2>
+        </summary>
+        <div class="ccgrid2027-pc-track-content">
+          <h3>Chairs</h3>
+          <ul>
+            <li><strong>Ali R. Butt</strong>, Virginia Tech, United States</li>
+            <li><strong>Pooyan Jamshidi</strong>, University of South Carolina, United States</li>
+          </ul>
 
-      <section class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
-        <span class="ccgrid2027-pc-track-number">Track 5</span>
-        <h2>Performance Modeling, Analysis, and Optimization</h2>
-        <h3>Chairs</h3>
-        <ul class="ccgrid2027-pc-chair-list">
-          <li><strong>Danilo Ardagna</strong>, Politecnico di Milano, Italy</li>
-          <li><strong>Catia Trubiani</strong>, Gran Sasso Science Institute, Italy</li>
-        </ul>
-      </section>
+          <h3>PC Members</h3>
+          <ul class="ccgrid2027-pc-member-list">
+            <li><strong>Ashwin Aji</strong>, AMD — United States</li>
+            <li><strong>Ashiq Anjum</strong>, University of Leicester, UK — United Kingdom</li>
+            <li><strong>Nitin Auluck</strong>, Indian Institute of Technology, Ropar — India</li>
+            <li><strong>Jing Bi</strong>, Beijing University of Technology — China</li>
+            <li><strong>Dong Dai</strong>, University of Delaware — United States</li>
+            <li><strong>Ali Jannesari</strong>, University of California, Berkeley — United States</li>
+            <li><strong>Youngjae Kim</strong>, Sogang University — South Korea</li>
+            <li><strong>Seung-Hwan Lim</strong>, Oak Ridge National Laboratory — United States</li>
+            <li><strong>Jay Lofstead</strong>, Sandia National Laboratories — United States</li>
+            <li><strong>M. Mustafa Rafique</strong>, Rochester Institute of Technology — United States</li>
+            <li><strong>Bo Mao</strong>, Xiamen University — China</li>
+            <li><strong>Omer Rana</strong>, Cardiff University — United Kingdom</li>
+            <li><strong>Kento Sato</strong>, RIKEN R-CCS — Japan</li>
+            <li><strong>Prateek Sharma</strong>, Indiana University Bloomington — United States</li>
+            <li><strong>Michela Taufer</strong>, UTK — United States</li>
+            <li><strong>Feng Yan</strong>, University of Houston — United States</li>
+            <li><strong>Weikuan Yu</strong>, Florida State University — United States</li>
+          </ul>
+        </div>
+      </details>
 
-      <section class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
-        <span class="ccgrid2027-pc-track-number">Track 6</span>
-        <h2>Distributed Systems Security, Privacy, Resilience, and Reliability</h2>
-        <h3>Chairs</h3>
-        <ul class="ccgrid2027-pc-chair-list">
-          <li><strong>Guanpeng Li</strong>, University of Florida, United States</li>
-          <li><strong>Roman Vitenberg</strong>, University of Oslo, Norway</li>
-        </ul>
-      </section>
+      <details class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
+        <summary>
+          <h2><span class="ccgrid2027-pc-track-number">Track 4</span>Systems for LLM Applications and Agentic AI</h2>
+        </summary>
+        <div class="ccgrid2027-pc-track-content">
+          <h3>Chairs</h3>
+          <ul>
+            <li><strong>Yunhe Feng</strong>, University of North Texas, United States</li>
+            <li><strong>Yogesh Simmhan</strong>, Indian Institute of Science, India</li>
+          </ul>
 
-      <section class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
-        <span class="ccgrid2027-pc-track-number">Track 7</span>
-        <h2>Sustainable Computing and Green Technologies</h2>
-        <h3>Chairs</h3>
-        <ul class="ccgrid2027-pc-chair-list">
-          <li><strong>Tevfik Kosar</strong>, University at Buffalo, United States</li>
-          <li><strong>Laurent Lefèvre</strong>, Inria / École Normale Supérieure de Lyon, France</li>
-        </ul>
-      </section>
+          <h3>PC Members</h3>
+          <ul class="ccgrid2027-pc-member-list">
+            <li><strong>Lianjie Cao</strong>, HPE Labs — United States</li>
+            <li><strong>Srimat Chakradhar</strong>, NEC Labs — United States</li>
+            <li><strong>Murali Emani</strong>, Argonne National Laboratory — United States</li>
+            <li><strong>Anand Eswaran</strong>, IBM Research — India</li>
+            <li><strong>Hubertus Franke</strong>, IBM — United States</li>
+            <li><strong>Shashikant Ilager</strong>, University of Amsterdam — Netherlands</li>
+            <li><strong>Petar Kochovski</strong>, University of Ljubljana — Slovenia</li>
+            <li><strong>Kyungyong Lee</strong>, Hanyang University — South Korea</li>
+            <li><strong>Redowan Mahmud</strong>, The University of Melbourne — Australia</li>
+            <li><strong>Ranesh Naha</strong>, Queensland University of Technology — Australia</li>
+            <li><strong>George Pallis</strong>, University of Cyprus — Cyprus</li>
+            <li><strong>Arnab K. Paul</strong>, BITS Pilani, K K Birla Goa Campus, Goa, India — India</li>
+            <li><strong>Suman Raj</strong>, University of Chicago — United States</li>
+            <li><strong>Prashanthi Sk</strong>, AMD — India</li>
+            <li><strong>Gagan Somashekar</strong>, Microsoft — United States</li>
+            <li><strong>Demetris Trihinas</strong>, University of Nicosia — Cyprus</li>
+            <li><strong>Rohit Verma</strong>, Intel Labs — United States</li>
+            <li><strong>Hailu Xu</strong>, California State University Long Beach — United States</li>
+            <li><strong>Cong Xu</strong>, Hewlett Packard Labs — United States</li>
+            <li><strong>Minxian Xu</strong>, Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences — China</li>
+            <li><strong>Hanfei Yu</strong>, University of California, Berkeley — United States</li>
+            <li><strong>Hanzhi Zhang</strong>, University of North Texas — United States</li>
+            <li><strong>Mingxing Zhang</strong>, Tsinghua University — China</li>
+            <li><strong>Weijian Zheng</strong>, Argonne National Laboratory — United States</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
+        <summary>
+          <h2><span class="ccgrid2027-pc-track-number">Track 5</span>Performance Modeling, Analysis, and Optimization</h2>
+        </summary>
+        <div class="ccgrid2027-pc-track-content">
+          <h3>Chairs</h3>
+          <ul>
+            <li><strong>Danilo Ardagna</strong>, Politecnico di Milano, Italy</li>
+            <li><strong>Catia Trubiani</strong>, Gran Sasso Science Institute, Italy</li>
+          </ul>
+
+          <h3>PC Members</h3>
+          <ul class="ccgrid2027-pc-member-list">
+            <li><strong>Cristina L. Abad</strong>, Escuela Superior Politecnica del Litoral — Ecuador</li>
+            <li><strong>Atakan Aral</strong>, University of Vienna — Austria</li>
+            <li><strong>Paolo Ballarini</strong>, CentraleSupelec — France</li>
+            <li><strong>Steffen Becker</strong>, University of Stuttgart — Germany</li>
+            <li><strong>Simona Bernardi</strong>, Universidad de Zaragoza — Spain</li>
+            <li><strong>Jean Luca Bez</strong>, Lawrence Berkeley National Laboratory — United States</li>
+            <li><strong>Luiz F. Bittencourt</strong>, University of Campinas — Brazil</li>
+            <li><strong>Jesus Carretero</strong>, Universidad Carlos III de Madrid — Spain</li>
+            <li><strong>Márcio Castro</strong>, Federal University of Santa Catarina — Brazil</li>
+            <li><strong>Daniele Di Pompeo</strong>, University of L&#x27;Aquila — Italy</li>
+            <li><strong>Zhihui Du</strong>, New Jersey Institute of Technology — United States</li>
+            <li><strong>Jun Duan</strong>, IBM — United States</li>
+            <li><strong>Federica Filippini</strong>, University of Milano-Bicocca — Italy</li>
+            <li><strong>Alfredo Goldman</strong>, University of São Paulo — Brazil</li>
+            <li><strong>Horacio González-Vélez</strong>, National College of Ireland — Ireland</li>
+            <li><strong>Morteza Hashemi</strong>, University of Kansas — United States</li>
+            <li><strong>Mohammadreza Hoseinyfarahabady</strong>, The University of Sydney — Australia</li>
+            <li><strong>Sascha Hunold</strong>, Faculty of Informatics, TU Wien — Austria</li>
+            <li><strong>Roman Iakymchuk</strong>, Uppsala University and Umeå University — Sweden</li>
+            <li><strong>Aleksandar Ilic</strong>, INESC-ID, Universidade de Lisboa — Portugal</li>
+            <li><strong>Alexandru Iosup</strong>, Vrije Universiteit Amsterdam — Netherlands</li>
+            <li><strong>Zhen Ming Jack Jiang</strong>, York University — Canada</li>
+            <li><strong>Kazuhiko Komatsu</strong>, Tohoku University — Japan</li>
+            <li><strong>Riccardo Lancellotti</strong>, University of Modena and Reggio Emilia — Italy</li>
+            <li><strong>Jay Lofstead</strong>, Sandia National Laboratories — United States</li>
+            <li><strong>Kenan Matawie</strong>, Western Sydney University — Australia</li>
+            <li><strong>Ningfang Mi</strong>, Northeastern University — United States</li>
+            <li><strong>Marco Paolieri</strong>, University of Southern California — United States</li>
+            <li><strong>Alessandro Pellegrini</strong>, Tor Vergata University of Rome — Italy</li>
+            <li><strong>Antonio Peña</strong>, Barcelona Supercomputing Center — Spain</li>
+            <li><strong>Xiao Qin</strong>, Auburn University — United States</li>
+            <li><strong>Rostislav R. Razumchik</strong>, RUDN University — Russia</li>
+            <li><strong>Helena Rodrigues</strong>, University of Minho — Portugal</li>
+            <li><strong>Gabriele Russo Russo</strong>, Tor Vergata University of Rome — Italy</li>
+            <li><strong>Rizos Sakellariou</strong>, The University of Manchester — United Kingdom</li>
+            <li><strong>Hamta Sedghani</strong>, Politecnico di Milano university — Italy</li>
+            <li><strong>Matteo Sereno</strong>, Dipartimento di Informatica, Università di Torino — Italy</li>
+            <li><strong>Weiyi Shang</strong>, University of Waterloo — Canada</li>
+            <li><strong>Alan Sill</strong>, Texas Tech University — United States</li>
+            <li><strong>Leonel Sousa</strong>, INESC-ID, Instituto Superior Técnico, Universidade de Lisboa — Portugal</li>
+            <li><strong>Hari Subramoni</strong>, The Ohio State University — United States</li>
+            <li><strong>Frédéric Suter</strong>, Oak Ridge National Laboratory — United States</li>
+            <li><strong>Claude Tadonki</strong>, Mines ParisTech / CRI - Centre de Recherche en Informatique — France</li>
+            <li><strong>Keita Teranishi</strong>, Oak Ridge National Laboratory — United States</li>
+            <li><strong>Mirco Tribastone</strong>, IMT School for Advanced Studies Lucca — Italy</li>
+            <li><strong>Eirini Eleni Tsiropoulou</strong>, Arizona State University — United States</li>
+            <li><strong>Miwako Tsuji</strong>, RIKEN R-CCS — Japan</li>
+            <li><strong>Petr Tuma</strong>, Charles University — Czech Republic</li>
+            <li><strong>Pedro Valero-Lara</strong>, Oak Ridge National Laboratory — United States</li>
+            <li><strong>Ana-Lucia Varbanescu</strong>, University of Twente — Netherlands</li>
+            <li><strong>Antonio Virdis</strong>, University of Pisa — Italy</li>
+            <li><strong>Chen Wang</strong>, IBM — United States</li>
+            <li><strong>Katinka Wolter</strong>, Freie Universitaet zu Berlin — Germany</li>
+            <li><strong>Heonchang Yu</strong>, Korea University — South Korea</li>
+            <li><strong>Francieli Zanon Boito</strong>, University of Bordeaux/Inria — France</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
+        <summary>
+          <h2><span class="ccgrid2027-pc-track-number">Track 6</span>Distributed Systems Security, Privacy, Resilience, and Reliability</h2>
+        </summary>
+        <div class="ccgrid2027-pc-track-content">
+          <h3>Chairs</h3>
+          <ul>
+            <li><strong>Guanpeng Li</strong>, University of Florida, United States</li>
+            <li><strong>Roman Vitenberg</strong>, University of Oslo, Norway</li>
+          </ul>
+
+          <h3>PC Members</h3>
+          <ul class="ccgrid2027-pc-member-list">
+            <li><strong>Arlindo Flavio da Conceicao</strong>, Universidade Federal de São Paulo — Brazil</li>
+            <li><strong>Luca Davoli</strong>, University of Parma — Italy</li>
+            <li><strong>Sheng Di</strong>, ANL — United States</li>
+            <li><strong>Nils Gruschka</strong>, University of Oslo — Norway</li>
+            <li><strong>Zhengyang He</strong>, Austria</li>
+            <li><strong>Yintong Huo</strong>, Singapore Management University — Singapore</li>
+            <li><strong>Sian Jin</strong>, Temple University — United States</li>
+            <li><strong>Dongseong Kim</strong>, The University of Queensland — Australia</li>
+            <li><strong>Nuno Laranjeiro</strong>, University of Coimbra — Portugal</li>
+            <li><strong>Jinyang Liu</strong>, Shanghai Jiao Tong University — China</li>
+            <li><strong>Chirag Modi</strong>, NIT Goa — India</li>
+            <li><strong>Leonardo Montecchi</strong>, Norwegian University of Science and Technology — Norway</li>
+            <li><strong>Wei Niu</strong>, University of Georgia — United States</li>
+            <li><strong>Aymen Omri</strong>, University of Doha for Science and Technology — Qatar</li>
+            <li><strong>Melek Önen</strong>, EURECOM — France</li>
+            <li><strong>Marta Patino-Martinez</strong>, Universidad Politécnica de Madrid — Spain</li>
+            <li><strong>Pengfei Su</strong>, University of California, Merced — United States</li>
+            <li><strong>Hao Wang</strong>, Stevens Institute of Technology — United States</li>
+            <li><strong>Zhaorui Zhang</strong>, The Hong Kong Polytechnic University — Hong Kong</li>
+            <li><strong>Xiaojie Zhu</strong>, Chinese Academy of Sciences — China</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="ccgrid2027-workshops-card ccgrid2027-pc-track-card">
+        <summary>
+          <h2><span class="ccgrid2027-pc-track-number">Track 7</span>Sustainable Computing and Green Technologies</h2>
+        </summary>
+        <div class="ccgrid2027-pc-track-content">
+          <h3>Chairs</h3>
+          <ul>
+            <li><strong>Tevfik Kosar</strong>, University at Buffalo, United States</li>
+            <li><strong>Laurent Lefèvre</strong>, Inria / École Normale Supérieure de Lyon, France</li>
+          </ul>
+
+          <h3>PC Members</h3>
+          <ul class="ccgrid2027-pc-member-list">
+            <li><strong>Eddy Caron</strong>, ENS-Lyon / INRIA / LIP — France</li>
+            <li><strong>Camille Coti</strong>, École de Technologie Supérieure, Montréal — Canada</li>
+            <li><strong>Clément Courageux-Sudan</strong>, Umeå University — Sweden</li>
+            <li><strong>Dilma Da Silva</strong>, Texas A&amp;M University — United States</li>
+            <li><strong>Vincenzo De Maio</strong>, University of Leicester — United Kingdom</li>
+            <li><strong>Stefano Forti</strong>, University of Pisa — Italy</li>
+            <li><strong>Amina Guermouche</strong>, Bordeaux-INP — France</li>
+            <li><strong>Can Hankendi</strong>, Independent researcher/no affiliation — United States</li>
+            <li><strong>Jamil Hasibul</strong>, IBM Research — United States</li>
+            <li><strong>Timo Hönig</strong>, Ruhr-Universität Bochum (RUB) — Germany</li>
+            <li><strong>Shashikant Ilager</strong>, University of Amsterdam — Netherlands</li>
+            <li><strong>David Irwin</strong>, University of Massachusetts Amherst — United States</li>
+            <li><strong>Md Arman Islam</strong>, University at Buffalo — United States</li>
+            <li><strong>Guilherme Koslovski</strong>, Santa Catarina State University — Brazil</li>
+            <li><strong>Young Choon Lee</strong>, Macquarie University — Australia</li>
+            <li><strong>Narges Mehran</strong>, Salzburg Research GmbH | University of Salzburg — Austria</li>
+            <li><strong>Lucas Mello Schnorr</strong>, Federal University of Rio Grande do Sul — Brazil</li>
+            <li><strong>Arefin Niam</strong>, Tennessee Technological University — United States</li>
+            <li><strong>Zulkar Nine</strong>, Arkansas Tech University — United States</li>
+            <li><strong>Jean-Marc Pierson</strong>, University of Toulouse — France</li>
+            <li><strong>Issam Raïs</strong>, UiT The Arctic University of Norway — Norway</li>
+            <li><strong>Adithya Raman</strong>, University at Buffalo — United States</li>
+            <li><strong>Gourav Rattihalli</strong>, HPE Labs — United States</li>
+            <li><strong>Elvis Rodrigues</strong>, University at Buffalo — United States</li>
+            <li><strong>Abel Souza</strong>, UC Santa Cruz — United States</li>
+            <li><strong>Lauritz Thamsen</strong>, University of Glasgow — United Kingdom</li>
+            <li><strong>Bekir Turkkan</strong>, IBM Research — United States</li>
+            <li><strong>Sebastian Werner</strong>, Technischen Universität München — Germany</li>
+            <li><strong>Li Wu</strong>, University of Alberta — Canada</li>
+            <li><strong>Yijia Zhang</strong>, Pengcheng Laboratory — China</li>
+            <li><strong>Bing Zhang</strong>, University of Illinois at Urbana-Champaign — United States</li>
+          </ul>
+        </div>
+      </details>
     </div>
   </main>
 
@@ -837,8 +1144,9 @@
         }
       });
 
-      if (!clickedDropdown && document.activeElement && document.activeElement.blur) {
-        document.activeElement.blur();
+      var activeElement = document.activeElement;
+      if (!clickedDropdown && activeElement && activeElement.closest(".ccgrid2027-site-dropdown")) {
+        activeElement.blur();
       }
     });
 
